@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("node:path");
 
 // Solo aceptamos enlaces http y https (evita cosas como javascript:...)
 function isValidUrl(value) {
@@ -13,6 +14,8 @@ function isValidUrl(value) {
 function createApp(store) {
   const app = express();
   app.use(express.json());
+    // Sirve la página web de la carpeta public
+  app.use(express.static(path.join(__dirname, "..", "public")));
 
   // Crear un enlace corto
   app.post("/api/links", (req, res) => {

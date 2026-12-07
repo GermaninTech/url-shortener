@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acortador de URLs</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Acortador de URLs</h1>
+      <p class="intro">Pega un enlace largo y obtén uno corto. Te contamos los clics.</p>
+
+      <form id="form" class="form">
+        <input id="url" type="url" placeholder="https://ejemplo.com/un-enlace-muy-largo" required aria-label="URL a acortar" />
+        <button type="submit">Acortar</button>
+      </form>
+
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <section id="result" class="panel" hidden>
+        <h2>Tu enlace corto</h2>
+        <div class="short">
+          <a id="short" href="#" target="_blank" rel="noopener"></a>
+          <button id="copy" type="button">Copiar</button>
+        </div>
+        <p class="muted">Destino: <span id="dest"></span></p>
+
+        <h2>Estadísticas</h2>
+        <p><strong id="clicks">0</strong> clics en total</p>
+        <ul id="perday" class="perday"></ul>
+        <button id="refresh" type="button" class="secondary">Actualizar clics</button>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
