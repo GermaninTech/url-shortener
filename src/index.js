@@ -1,11 +1,10 @@
-const express = require("express");
+const { createStore } = require("./db");
+const { createApp } = require("./app");
 
-const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.get("/", (req, res) => {
-  res.send("Acortador de URLs funcionando");
-});
+const store = createStore(process.env.DB_PATH || "links.db");
+const app = createApp(store);
 
 app.listen(PORT, () => {
   console.log(`Servidor en http://localhost:${PORT}`);
